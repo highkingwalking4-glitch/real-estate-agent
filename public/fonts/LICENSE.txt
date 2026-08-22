@@ -1,0 +1,8 @@
+Noto Sans JP (Regular, Bold)
+Source: Google Fonts (https://fonts.google.com/noto/specimen/Noto+Sans+JP)
+License: SIL Open Font License, Version 1.1
+https://scripts.sil.org/OFL
+
+These font files are redistributed unmodified under the OFL for use in
+PDF generation (see lib/document-generation/fonts.ts). No user data is
+embedded in these files.

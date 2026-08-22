@@ -1,0 +1,646 @@
+<!DOCTYPE html><html><head>
+      <title>画面設計書_SC0203_書類アップロード画面_戸籍謄本</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\xun.guo\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.18\crossnote\dependencies\katex\katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="画面設計書_sc0203_書類アップロード画面_戸籍謄本">画面設計書_SC0203_書類アップロード画面_戸籍謄本 </h1>
+<h2 id="1概要">1.概要 </h2>
+<p>本画面は不動産登記における戸籍謄本のアップロード、内容確認、および整合性チェックを行うための画面である。書類をアップロードすると、OCR処理によって戸籍謄本から情報を抽出し、画面上で確認・編集できる。また、整合性チェック機能によって入力内容の検証を行える。本設計書は書類アップロード画面（props.screenFlg === '0'）の機能に焦点を当てる。</p>
+<h2 id="2レイアウト">2.レイアウト </h2>
+<h3 id="21-初期表示データなし">2.1 初期表示（データなし） </h3>
+<p><img src="%E6%88%B8%E7%B1%8D%E8%AC%84%E6%9C%AC%E3%83%86%E3%83%BC%E3%82%BF%E3%81%AA%E3%81%97.png" alt="戸籍謄本データなし画面" title="戸籍謄本データなし画面"></p>
+<ul>
+<li>ヘッダー部分：システム名称とログインユーザー情報を表示</li>
+<li>メニュー部分：受領資料管理、見積書作成、申請書作成、申請前チェックのタブを表示</li>
+<li>書類選択部分：売買契約書、戸籍謄本、住民票などの書類タブを表示</li>
+<li>メイン部分：戸籍謄本をドラッグ&amp;ドロップまたはファイル選択による入力エリアを表示</li>
+</ul>
+<h3 id="22-データ表示時">2.2 データ表示時 </h3>
+<p><img src="%E6%88%B8%E7%B1%8D%E8%AC%84%E6%9C%AC%E3%83%86%E3%83%BC%E3%82%BF%E3%81%82%E3%82%8A.png" alt="戸籍謄本データあり画面" title="戸籍謄本データあり画面"></p>
+<p>画面は左右に分かれており：</p>
+<ul>
+<li>左側：アップロードされた戸籍謄本の画像表示エリア</li>
+<li>右側：OCRで読み取られた情報の表示・編集エリア</li>
+</ul>
+<h3 id="23-整合性チェックng">2.3 整合性チェックNG </h3>
+<p>整合性チェック実行後、不備がある場合は「内容に不備があります」と表示され、該当項目が赤背景（background-color: #FFE4E1）で表示される。各項目の下部にエラーメッセージが表示される。<br>
+<img src="%E6%88%B8%E7%B1%8D%E8%AC%84%E6%9C%AC_%E6%95%B4%E5%90%88%E6%80%A7%E3%83%81%E3%82%A7%E3%83%83%E3%82%AFNG.png" alt="画面イメージ"></p>
+<h2 id="3画面項目">3.画面項目 </h2>
+<table>
+<thead>
+<tr>
+<th>項番</th>
+<th>論理項目名</th>
+<th>物理項目名</th>
+<th>論理項目種別</th>
+<th>固定/可変</th>
+<th>I/O</th>
+<th>ソート</th>
+<th>表示フォーマット</th>
+<th>最大入力桁数</th>
+<th>導出元</th>
+<th>固定文言</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>アップロードされた書類</td>
+<td>head-title</td>
+<td>テキスト出力</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>アップロードされた書類</td>
+<td>左側エリアのタイトル</td>
+</tr>
+<tr>
+<td>2</td>
+<td>アップロードボタン</td>
+<td>uploadPdfBtn</td>
+<td>ボタン</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>アップロード</td>
+<td>クリックするとファイル選択ダイアログが表示される</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ファイル選択</td>
+<td>fileInput</td>
+<td>ファイルフィールド</td>
+<td>可変</td>
+<td>I</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>非表示、アップロードボタンクリック時に表示される、複数ファイル選択可能</td>
+</tr>
+<tr>
+<td>4</td>
+<td>書類から読み取られた情報</td>
+<td>head-title</td>
+<td>テキスト出力</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>書類から読み取られた情報</td>
+<td>右側エリアのタイトル</td>
+</tr>
+<tr>
+<td>5</td>
+<td>内容不備メッセージ</td>
+<td>-</td>
+<td>テキスト出力</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>─ 内容に不備があります ─</td>
+<td>チェック結果がNGの場合に表示、color: red</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ロード中メッセージ</td>
+<td>loading</td>
+<td>テキスト出力</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>お待ちください…</td>
+<td>v-loading.fullscreen.lockと組み合わせて表示</td>
+</tr>
+<tr>
+<td>7</td>
+<td>戸籍謄本タイトル</td>
+<td>title-index</td>
+<td>テキスト出力</td>
+<td>可変</td>
+<td>O</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>戸籍謄本</td>
+<td>複数の場合は戸籍謄本①、戸籍謄本②など、中国数字表記</td>
+</tr>
+<tr>
+<td>8</td>
+<td>本籍</td>
+<td>permanent_address</td>
+<td>テキストボックス</td>
+<td>可変</td>
+<td>I/O</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>本籍：</td>
+<td>整合性チェックNGの場合は背景色ピンク(#FFE4E1)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>本籍氏名</td>
+<td>name</td>
+<td>テキストボックス</td>
+<td>可変</td>
+<td>I/O</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>本籍氏名：</td>
+<td>整合性チェックNGの場合は背景色ピンク(#FFE4E1)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>エラーメッセージ</td>
+<td>error-msg</td>
+<td>テキスト出力</td>
+<td>可変</td>
+<td>O</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>各項目下部に表示、「1.エラーメッセージ」形式</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ダウンロードボタン</td>
+<td>download-btn</td>
+<td>ボタン</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>ダウンロード</td>
+<td>Excel形式でダウンロード、ロード中は非活性</td>
+</tr>
+<tr>
+<td>12</td>
+<td>整合性チェックボタン</td>
+<td>integrationCheckBtn</td>
+<td>ボタン</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>整合性チェック</td>
+<td>API_109とAPI_120を呼び出し、ロード中は非活性</td>
+</tr>
+<tr>
+<td>13</td>
+<td>次へボタン</td>
+<td>nextBtn</td>
+<td>ボタン</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>次へ</td>
+<td>見積もり画面へ遷移、ロード中は非活性</td>
+</tr>
+<tr>
+<td>14</td>
+<td>画像表示</td>
+<td>-</td>
+<td>画像</td>
+<td>可変</td>
+<td>O</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>アップロードされた書類の画像表示、ImgParamを元に表示</td>
+</tr>
+<tr>
+<td>15</td>
+<td>区切り線</td>
+<td>-</td>
+<td>その他</td>
+<td>固定</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>左右のエリアを区切る垂直線</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4入力チェック">4.入力チェック </h2>
+<p>なし</p>
+<h2 id="5画面表示状態">5.画面表示状態 </h2>
+<table>
+<thead>
+<tr>
+<th>項番</th>
+<th>論理項目名</th>
+<th>権限</th>
+<th></th>
+<th>状態</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td>全権限</td>
+<td>その他</td>
+<td>初期表示</td>
+<td>整合性チェックNG</td>
+<td>ロード中</td>
+<td>アップロード後</td>
+</tr>
+<tr>
+<td>1</td>
+<td>アップロードされた書類</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>アップロードボタン</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ファイル選択</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>非表示</td>
+<td>非表示</td>
+<td>非表示</td>
+<td>非表示</td>
+</tr>
+<tr>
+<td>4</td>
+<td>書類から読み取られた情報</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>内容不備メッセージ</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+<td>非表示</td>
+<td>非表示</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ロード中メッセージ</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>非表示</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+<td>非表示</td>
+</tr>
+<tr>
+<td>7</td>
+<td>戸籍謄本タイトル</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>本籍</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>9</td>
+<td>本籍氏名</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>エラーメッセージ</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+<td>非表示</td>
+<td>非表示</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ダウンロードボタン</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>条件付き表示</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>12</td>
+<td>整合性チェックボタン</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>条件付き表示</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>13</td>
+<td>次へボタン</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>条件付き表示</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>14</td>
+<td>画像表示</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>非表示</td>
+<td>表示（活性）</td>
+</tr>
+<tr>
+<td>15</td>
+<td>区切り線</td>
+<td>表示（活性）</td>
+<td>-</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+<td>表示（活性）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6イベント一覧">6.イベント一覧 </h2>
+<table>
+<thead>
+<tr>
+<th>項番</th>
+<th>イベント処理名</th>
+<th>イベント発生元（論理項目名）</th>
+<th>処理内容概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>初期表示処理</td>
+<td>-</td>
+<td>戸籍謄本データの初期表示と整合性チェック状態の確認</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ファイルアップロード処理</td>
+<td>アップロードボタン</td>
+<td>ファイル選択後のアップロードとOCR処理</td>
+</tr>
+<tr>
+<td>3</td>
+<td>入力内容更新処理</td>
+<td>本籍、本籍氏名</td>
+<td>編集した入力内容のサーバー更新</td>
+</tr>
+<tr>
+<td>4</td>
+<td>整合性チェック処理</td>
+<td>整合性チェックボタン</td>
+<td>入力内容の整合性チェックと結果表示</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ダウンロード処理</td>
+<td>ダウンロードボタン</td>
+<td>Excelダウンロード</td>
+</tr>
+<tr>
+<td>6</td>
+<td>次へ処理</td>
+<td>次へボタン</td>
+<td>見積もり画面への遷移</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7イベント処理">7.イベント処理 </h2>
+<h3 id="71-初期表示処理">7.1. 初期表示処理 </h3>
+<p class="plantuml"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="ACTIVITY" height="451px" preserveAspectRatio="none" style="width:181px;height:451px;background:#FFFFFF;" version="1.1" viewBox="0 0 181 451" width="181px" zoomAndPan="magnify"><defs></defs><g><ellipse cx="87" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;"></ellipse><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="104" x="35" y="50"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="84" x="45" y="72.457">パラメータ取得</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="90.0371" x="41.9814" y="105.0938"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="70.0371" x="51.9814" y="127.5508">API_108呼出</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="80" x="47" y="160.1875"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="60" x="57" y="182.6445">データ設定</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="152" x="11" y="215.2813"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="132" x="21" y="237.7383">整合性チェック状態確認</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="29" y="319.293"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="96" x="39" y="341.75">チェック処理実行</text><polygon fill="#F1F1F1" points="54,270.375,120,270.375,132,282.375,120,294.375,54,294.375,42,282.375,54,270.375" style="stroke:#181818;stroke-width:0.5;"></polygon><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="16.5" x="91" y="305.7939">NG</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="54" y="286.876">チェック結果</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="15.8931" x="132" y="279.958">OK</text><polygon fill="#F1F1F1" points="87,374.3867,99,386.3867,87,398.3867,75,386.3867,87,374.3867" style="stroke:#181818;stroke-width:0.5;"></polygon><ellipse cx="87" cy="429.3867" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"></ellipse><ellipse cx="87" cy="429.3867" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"></ellipse><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="30" y2="50"></line><polygon fill="#181818" points="83,40,87,50,91,40,87,44" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="85.0938" y2="105.0938"></line><polygon fill="#181818" points="83,95.0938,87,105.0938,91,95.0938,87,99.0938" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="140.1875" y2="160.1875"></line><polygon fill="#181818" points="83,150.1875,87,160.1875,91,150.1875,87,154.1875" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="195.2813" y2="215.2813"></line><polygon fill="#181818" points="83,205.2813,87,215.2813,91,205.2813,87,209.2813" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="294.375" y2="319.293"></line><polygon fill="#181818" points="83,309.293,87,319.293,91,309.293,87,313.293" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="132" x2="155" y1="282.375" y2="282.375"></line><polygon fill="#181818" points="151,326.8398,155,336.8398,159,326.8398,155,330.8398" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="155" x2="155" y1="282.375" y2="386.3867"></line><line style="stroke:#181818;stroke-width:1;" x1="155" x2="99" y1="386.3867" y2="386.3867"></line><polygon fill="#181818" points="109,382.3867,99,386.3867,109,390.3867,105,386.3867" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="354.3867" y2="374.3867"></line><polygon fill="#181818" points="83,364.3867,87,374.3867,91,364.3867,87,368.3867" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="250.375" y2="270.375"></line><polygon fill="#181818" points="83,260.375,87,270.375,91,260.375,87,264.375" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="87" x2="87" y1="398.3867" y2="418.3867"></line><polygon fill="#181818" points="83,408.3867,87,418.3867,91,408.3867,87,412.3867" style="stroke:#181818;stroke-width:1;"></polygon><!--SRC=[Aov9B2hXidhSFF5nyyh7pGiVD-zvtBJ_QV-qf_kcMtDPEGPunXiQM3oTkETf-ovhaBfsY8eNAzO-NJSBAF9iwfQd4pgUDIn_tDpuk0b8DZzkMl-yQzkprkxdYtQzMDLhpPMPfg218hjrmhDvSpGLIZ9IynGq_DmrkHGKh90LF6rVzdn2szDryryixB7cIiqfJbNGyFVMv4hDIybCuoekoIy00000]--></g></svg></p><p><strong>処理詳細</strong></p>
+<ul>
+<li>API_108: 書類データ取得</li>
+<li>リクエスト:
+<ul>
+<li>event_id: セッションストレージから取得</li>
+<li>registration_id: セッションストレージから取得</li>
+<li>report_type_id: "002"</li>
+</ul>
+</li>
+<li>レスポンス:
+<ul>
+<li>t_family_register_certificate: 戸籍謄本データ</li>
+<li>registration_type_flg: 登録種別フラグ</li>
+</ul>
+</li>
+</ul>
+<h3 id="72-ファイルアップロード処理">7.2. ファイルアップロード処理 </h3>
+<p class="plantuml"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="ACTIVITY" height="413px" preserveAspectRatio="none" style="width:150px;height:413px;background:#FFFFFF;" version="1.1" viewBox="0 0 150 413" width="150px" zoomAndPan="magnify"><defs></defs><g><ellipse cx="75" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;"></ellipse><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="92" x="29" y="50"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="72" x="39" y="72.457">ファイル選択</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="97.3438" x="26.3281" y="105.0938"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="77.3438" x="36.3281" y="127.5508">FormData作成</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="90.0371" x="29.9814" y="160.1875"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="70.0371" x="39.9814" y="182.6445">API_105呼出</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="92" x="29" y="215.2813"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="72" x="39" y="237.7383">画像表示更新</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="90.0371" x="29.9814" y="270.375"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="70.0371" x="39.9814" y="292.832">API_108呼出</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="128" x="11" y="325.4688"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="108" x="21" y="347.9258">戸籍謄本データ表示</text><ellipse cx="75" cy="391.5625" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"></ellipse><ellipse cx="75" cy="391.5625" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"></ellipse><line style="stroke:#181818;stroke-width:1;" x1="75" x2="75" y1="30" y2="50"></line><polygon fill="#181818" points="71,40,75,50,79,40,75,44" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="75" x2="75" y1="85.0938" y2="105.0938"></line><polygon fill="#181818" points="71,95.0938,75,105.0938,79,95.0938,75,99.0938" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="75" x2="75" y1="140.1875" y2="160.1875"></line><polygon fill="#181818" points="71,150.1875,75,160.1875,79,150.1875,75,154.1875" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="75" x2="75" y1="195.2813" y2="215.2813"></line><polygon fill="#181818" points="71,205.2813,75,215.2813,79,205.2813,75,209.2813" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="75" x2="75" y1="250.375" y2="270.375"></line><polygon fill="#181818" points="71,260.375,75,270.375,79,260.375,75,264.375" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="75" x2="75" y1="305.4688" y2="325.4688"></line><polygon fill="#181818" points="71,315.4688,75,325.4688,79,315.4688,75,319.4688" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="75" x2="75" y1="360.5625" y2="380.5625"></line><polygon fill="#181818" points="71,370.5625,75,380.5625,79,370.5625,75,374.5625" style="stroke:#181818;stroke-width:1;"></polygon><!--SRC=[Aov9B2hXidhSFFLnqyB7JKiUDwz-sRZZMTSyQouhj_oYN9V4aiGdU-SywvW0570Cy8mtD31zEd7Fq_PTGFxpARkVDlU_MBZY-P9TpsPlUJPj0roH1LpHiuuTppVslbZJycpEciVDxO-RzpnksW_HOyrLN99V0000]--></g></svg></p><p><strong>処理詳細</strong></p>
+<ul>
+<li>API_105: 書類アップロード・OCR処理</li>
+<li>リクエスト:
+<ul>
+<li>event_id: セッションストレージから取得</li>
+<li>registration_id: セッションストレージから取得</li>
+<li>registration_type_id: セッションストレージから取得</li>
+<li>report_type_id: "002"</li>
+<li>files: 選択したファイル（複数可）</li>
+</ul>
+</li>
+<li>レスポンス: アップロード結果</li>
+<li>API_108: 書類データ取得</li>
+<li>リクエスト:
+<ul>
+<li>event_id: セッションストレージから取得</li>
+<li>registration_id: セッションストレージから取得</li>
+<li>report_type_id: "002"</li>
+</ul>
+</li>
+<li>レスポンス:
+<ul>
+<li>t_family_register_certificate: 戸籍謄本データ</li>
+<li>registration_type_flg: 登録種別フラグ</li>
+</ul>
+</li>
+</ul>
+<h3 id="73-入力内容更新処理">7.3. 入力内容更新処理 </h3>
+<p class="plantuml"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="ACTIVITY" height="248px" preserveAspectRatio="none" style="width:119px;height:248px;background:#FFFFFF;" version="1.1" viewBox="0 0 119 248" width="119px" zoomAndPan="magnify"><defs></defs><g><ellipse cx="59.6719" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;"></ellipse><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="80" x="19.6719" y="50"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="60" x="29.6719" y="72.457">入力値変更</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="97.3438" x="11" y="105.0938"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="77.3438" x="21" y="127.5508">FormData作成</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="90.0371" x="14.6533" y="160.1875"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="70.0371" x="24.6533" y="182.6445">API_107呼出</text><ellipse cx="59.6719" cy="226.2813" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"></ellipse><ellipse cx="59.6719" cy="226.2813" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"></ellipse><line style="stroke:#181818;stroke-width:1;" x1="59.6719" x2="59.6719" y1="30" y2="50"></line><polygon fill="#181818" points="55.6719,40,59.6719,50,63.6719,40,59.6719,44" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="59.6719" x2="59.6719" y1="85.0938" y2="105.0938"></line><polygon fill="#181818" points="55.6719,95.0938,59.6719,105.0938,63.6719,95.0938,59.6719,99.0938" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="59.6719" x2="59.6719" y1="140.1875" y2="160.1875"></line><polygon fill="#181818" points="55.6719,150.1875,59.6719,160.1875,63.6719,150.1875,59.6719,154.1875" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="59.6719" x2="59.6719" y1="195.2813" y2="215.2813"></line><polygon fill="#181818" points="55.6719,205.2813,59.6719,215.2813,63.6719,205.2813,59.6719,209.2813" style="stroke:#181818;stroke-width:1;"></polygon><!--SRC=[Aov9B2hXidhQklHfr-od3KkUBkbyDdkBDPULMtvHhajYIUAJlNEUTKm02ZW6UCOR6fW_dRZdQVikQwxYalm20000]--></g></svg></p><p><strong>処理詳細</strong></p>
+<ul>
+<li>API_107: 書類データ登録更新</li>
+<li>リクエスト:
+<ul>
+<li>event_id: セッションストレージから取得</li>
+<li>registration_id: セッションストレージから取得</li>
+<li>report_type_id: "002"</li>
+<li>doc_items: 戸籍謄本データ（JSON形式）
+<ul>
+<li>detail_id: 詳細ID</li>
+<li>permanent_address: 本籍</li>
+<li>name: 本籍氏名</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>レスポンス: 更新結果</li>
+</ul>
+<h3 id="74-整合性チェック処理">7.4. 整合性チェック処理 </h3>
+<p class="plantuml"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="ACTIVITY" height="358px" preserveAspectRatio="none" style="width:162px;height:358px;background:#FFFFFF;" version="1.1" viewBox="0 0 162 358" width="162px" zoomAndPan="magnify"><defs></defs><g><ellipse cx="81" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;"></ellipse><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="97.3438" x="32.3281" y="50"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="77.3438" x="42.3281" y="72.457">FormData作成</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="90.0371" x="35.9814" y="105.0938"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="70.0371" x="45.9814" y="127.5508">API_109呼出</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="90.0371" x="35.9814" y="160.1875"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="70.0371" x="45.9814" y="182.6445">API_120呼出</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="23" y="215.2813"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="96" x="33" y="237.7383">チェック結果表示</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="140" x="11" y="270.375"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="120" x="21" y="292.832">チェック結果状態設定</text><ellipse cx="81" cy="336.4688" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"></ellipse><ellipse cx="81" cy="336.4688" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"></ellipse><line style="stroke:#181818;stroke-width:1;" x1="81" x2="81" y1="30" y2="50"></line><polygon fill="#181818" points="77,40,81,50,85,40,81,44" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81" x2="81" y1="85.0938" y2="105.0938"></line><polygon fill="#181818" points="77,95.0938,81,105.0938,85,95.0938,81,99.0938" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81" x2="81" y1="140.1875" y2="160.1875"></line><polygon fill="#181818" points="77,150.1875,81,160.1875,85,150.1875,81,154.1875" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81" x2="81" y1="195.2813" y2="215.2813"></line><polygon fill="#181818" points="77,205.2813,81,215.2813,85,205.2813,81,209.2813" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81" x2="81" y1="250.375" y2="270.375"></line><polygon fill="#181818" points="77,260.375,81,270.375,85,260.375,81,264.375" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81" x2="81" y1="305.4688" y2="325.4688"></line><polygon fill="#181818" points="77,315.4688,81,325.4688,85,315.4688,81,319.4688" style="stroke:#181818;stroke-width:1;"></polygon><!--SRC=[Aov9B2hXidBBByfrIIn9VB9tphEE2TPSLeu1dl661fPF9-vvshuBnZSoWFCVDpS-Rbh-kBdvSTFwvridF9itvyN25S-NO9TwthNjMMltYnLhdwwRPSrLN99V0000]--></g></svg></p><p><strong>処理詳細</strong></p>
+<ul>
+<li>API_109: 整合性チェック実行と結果登録更新</li>
+<li>リクエスト:
+<ul>
+<li>event_id: セッションストレージから取得</li>
+<li>registration_id: セッションストレージから取得</li>
+<li>report_type_id: "002"</li>
+<li>registration_type_flg: 登録種別フラグ</li>
+<li>settlement_date: セッションストレージから決済日を取得</li>
+<li>page_flg: "1"（書類アップロード画面）</li>
+</ul>
+</li>
+<li>レスポンス: チェック実行結果</li>
+<li>API_120: 整合性チェック結果取得</li>
+<li>リクエスト:
+<ul>
+<li>event_id: セッションストレージから取得</li>
+<li>registration_id: セッションストレージから取得</li>
+<li>report_type_id: "002"</li>
+</ul>
+</li>
+<li>レスポンス:
+<ul>
+<li>result: チェック結果リスト（detail_id, item配列）
+<ul>
+<li>item: item_name, check_result, message配列</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="75-ダウンロード処理">7.5. ダウンロード処理 </h3>
+<p class="plantuml"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="ACTIVITY" height="248px" preserveAspectRatio="none" style="width:162px;height:248px;background:#FFFFFF;" version="1.1" viewBox="0 0 162 248" width="162px" zoomAndPan="magnify"><defs></defs><g><ellipse cx="81.0029" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;"></ellipse><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="104" x="29.0029" y="50"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="84" x="39.0029" y="72.457">パラメータ設定</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="140.0059" x="11" y="105.0938"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="120.0059" x="21" y="127.5508">ダウンロードURL生成</text><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="23.0029" y="160.1875"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="96" x="33.0029" y="182.6445">ダウンロード実行</text><ellipse cx="81.0029" cy="226.2813" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"></ellipse><ellipse cx="81.0029" cy="226.2813" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"></ellipse><line style="stroke:#181818;stroke-width:1;" x1="81.0029" x2="81.0029" y1="30" y2="50"></line><polygon fill="#181818" points="77.0029,40,81.0029,50,85.0029,40,81.0029,44" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81.0029" x2="81.0029" y1="85.0938" y2="105.0938"></line><polygon fill="#181818" points="77.0029,95.0938,81.0029,105.0938,85.0029,95.0938,81.0029,99.0938" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81.0029" x2="81.0029" y1="140.1875" y2="160.1875"></line><polygon fill="#181818" points="77.0029,150.1875,81.0029,160.1875,85.0029,150.1875,81.0029,154.1875" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="81.0029" x2="81.0029" y1="195.2813" y2="215.2813"></line><polygon fill="#181818" points="77.0029,205.2813,81.0029,215.2813,85.0029,205.2813,81.0029,209.2813" style="stroke:#181818;stroke-width:1;"></polygon><!--SRC=[Aov9B2hXidhSFF5nyyh7pGiVD-zvtBJ_nOgrJzVDiWQ9DpnkMlQuUVFZvhKWgUREq22VvrFcF-kOW5NswRhvBnRsM7CLb-GN0000]--></g></svg></p><p><strong>処理詳細</strong></p>
+<ul>
+<li>ダウンロードURL: baseUrl + "/download_excel"</li>
+<li>パラメータ:
+<ul>
+<li>event_id: セッションストレージから取得</li>
+<li>registration_id: セッションストレージから取得</li>
+<li>report_type_id: "002"</li>
+</ul>
+</li>
+</ul>
+<h3 id="76-次へ処理">7.6. 次へ処理 </h3>
+<p class="plantuml"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="ACTIVITY" height="138px" preserveAspectRatio="none" style="width:102px;height:138px;background:#FFFFFF;" version="1.1" viewBox="0 0 102 138" width="102px" zoomAndPan="magnify"><defs></defs><g><ellipse cx="51" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;"></ellipse><rect fill="#F1F1F1" height="35.0938" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="80" x="11" y="50"></rect><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="60" x="21" y="72.457">次画面遷移</text><ellipse cx="51" cy="116.0938" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"></ellipse><ellipse cx="51" cy="116.0938" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"></ellipse><line style="stroke:#181818;stroke-width:1;" x1="51" x2="51" y1="30" y2="50"></line><polygon fill="#181818" points="47,40,51,50,55,40,51,44" style="stroke:#181818;stroke-width:1;"></polygon><line style="stroke:#181818;stroke-width:1;" x1="51" x2="51" y1="85.0938" y2="105.0938"></line><polygon fill="#181818" points="47,95.0938,51,105.0938,55,95.0938,51,99.0938" style="stroke:#181818;stroke-width:1;"></polygon><!--SRC=[Aov9B2hXidgsPk7pARjVpbtqid7xy-MxhRcAI_8B0000]--></g></svg></p><p><strong>処理詳細</strong></p>
+<ul>
+<li>遷移先: "/realty/quotation"</li>
+<li>遷移パラメータ:
+<ul>
+<li>eventId: セッションストレージから取得</li>
+<li>registrationId: セッションストレージから取得</li>
+<li>registrationTypeId: セッションストレージから取得</li>
+</ul>
+</li>
+</ul>
+<h2 id="8備考">8.備考 </h2>
+<p>なし</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
