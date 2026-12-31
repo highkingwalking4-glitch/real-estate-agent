@@ -52,3 +52,9 @@ Claude Code との会話の要約。1往復ごとに追記する。
 - `docs/tax-statement/requirements.md`（要件定義書）と `docs/tax-statement/design.md`（設計書）を作成した
 - ブランチ `docs/tax-statement-survey` にdocsだけをコミットし、draft PRを作成して承認待ちとした
 - 実装は承認後に行う
+
+## 2026-12-31
+
+### 6. 実装ブランチの方針
+- **ユーザーの回答**: 実装は、docsのブランチ（`docs/tax-statement-survey`）とは**別のブランチ**で行う
+- 要件定義書・設計書（PR #1）の承認はまだ。承認を得たら、新しいブランチを作って実装に入る
