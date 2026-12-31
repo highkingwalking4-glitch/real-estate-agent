@@ -39,6 +39,7 @@ yarn-error.log*
 
 # netlify
 .netlify
+deno.lock
 
 # typescript
 *.tsbuildinfo
@@ -48,3 +49,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# 実データ（課税明細書の画像。個人情報のためコミットしない）
+/課税明細書/
